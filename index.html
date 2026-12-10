@@ -151,5 +151,50 @@ $('eligibilityForm').addEventListener('submit',e=>{
 
 $('year').textContent=new Date().getFullYear();calculate();
 </script>
+  
+<section id="live-loan-offers" style="padding:25px 15px;max-width:900px;margin:auto;">
+  <h2>Available Loan Offers</h2>
+  <p>Compare illustrative loan offers.</p>
+  <div id="liveOffersList">Loading offers...</div>
+</section>
+
+<script>
+(async function(){
+  const list = document.getElementById("liveOffersList");
+
+  // Use the same Project URL and Publishable Key
+  // already configured in your admin.html.
+  const SUPABASE_URL = "https://gkxirqotoypkjfgtvpbu.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_kz2S6o5rYSL0Omcs0ROmDg_FwUTEiDS";
+
+  const client = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  const {data,error} = await client
+    .from("loan_offers")
+    .select("lender_name,loan_type,interest_rate_min,interest_rate_max")
+    .eq("is_active",true);
+
+  if(error){
+    list.textContent = "Offers are temporarily unavailable.";
+    return;
+  }
+
+  if(!data || data.length===0){
+    list.textContent = "No active offers available.";
+    return;
+  }
+
+  list.innerHTML = data.map(offer => `
+    <article style="border:1px solid #ddd;padding:15px;margin:12px 0;border-radius:10px;">
+      <h3>${String(offer.lender_name || "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}</h3>
+      <p>Loan Type: ${String(offer.loan_type || "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}</p>
+      <p>Illustrative Interest Range: ${Number(offer.interest_rate_min)}% - ${Number(offer.interest_rate_max)}%</p>
+    </article>
+  `).join("");
+})();
+</script>
 </body>
 </html>
