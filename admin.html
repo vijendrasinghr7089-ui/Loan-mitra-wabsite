@@ -136,6 +136,21 @@ button:hover{background:#0d3e78}
   style="width:100%;padding:12px;margin:12px 0;border-radius:8px;"
 >
 
+<div class="stats">
+  <div class="enquiry">
+    <h3>Total Enquiries</h3>
+    <h2 id="totalCount">0</h2>
+  </div>
+  <div class="enquiry">
+    <h3>New Enquiries</h3>
+    <h2 id="newCount">0</h2>
+  </div>
+  <div class="enquiry">
+    <h3>Approved Enquiries</h3>
+    <h2 id="approvedCount">0</h2>
+  </div>
+</div>
+  
 <div id="enquiriesList">Loading...</div>
   
 
@@ -290,6 +305,14 @@ async function loadOffers(){
     return;
   }
 
+document.getElementById("totalCount").textContent = data.length;
+
+document.getElementById("newCount").textContent =
+  data.filter(item => !item.status || item.status === "New").length;
+
+document.getElementById("approvedCount").textContent =
+  data.filter(item => item.status === "Approved").length;
+  
   list.innerHTML = data.map(offer => `
     <div class="offer">
       <strong>${escapeHTML(offer.lender_name)}</strong>
