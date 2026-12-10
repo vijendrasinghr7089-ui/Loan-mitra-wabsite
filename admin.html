@@ -286,6 +286,27 @@ async function loadOffers(){
 
 // LOAD CUSTOMER ENQUIRIES
 async function loadEnquiries(){
+async function updateEnquiryStatus(id, newStatus) {
+  const allowed = ["New", "Contacted", "Approved", "Rejected"];
+
+  if (!allowed.includes(newStatus)) {
+    alert("Invalid status");
+    return;
+  }
+
+  const { error } = await db
+    .from("loan_enquiries")
+    .update({ status: newStatus })
+    .eq("id", id);
+
+  if (error) {
+    alert("Status update failed: " + error.message);
+    return;
+  }
+
+  alert("Enquiry status updated successfully!");
+}
+  
 
   const list = document.getElementById("enquiriesList");
   list.textContent = "Loading enquiries...";
@@ -305,15 +326,26 @@ async function loadEnquiries(){
     return;
   }
 
-  list.innerHTML = data.map(item => `
-    <div class="enquiry">
-      <strong>${escapeHTML(item.customer_name)}</strong>
-      <p>Loan Type: ${escapeHTML(item.loan_type)}</p>
-      <p>Amount: ₹${escapeHTML(item.requested_amount)}</p>
-      <p>Status: ${escapeHTML(item.status)}</p>
-      <p class="small">${escapeHTML(item.created_at)}</p>
-    </div>
-  `).join("");
+  
+list.innerHTML = data.map(item => `
+  <div class="enquiry">
+    <strong>${escapeHTML(item.customer_name)}</strong>
+    <p>Loan Type: ${escapeHTML(item.loan_type)}</p>
+    <p>Amount: ₹${escapeHTML(item.requested_amount)}</p>
+    <p>Status: ${escapeHTML(item.status || "New")}</p>
+
+    <label>Update Status:</label>
+    <select onchange="updateEnquiryStatus('${item.id}', this.value)">
+      <option value="New" ${item.status === "New" ? "selected" : ""}>New</option>
+      <option value="Contacted" ${item.status === "Contacted" ? "selected" : ""}>Contacted</option>
+      <option value="Approved" ${item.status === "Approved" ? "selected" : ""}>Approved</option>
+      <option value="Rejected" ${item.status === "Rejected" ? "selected" : ""}>Rejected</option>
+    </select>
+
+    <p class="small">${escapeHTML(item.created_at)}</p>
+  </div>
+`).join("");
+
 }
 
 // LOGOUT
