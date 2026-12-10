@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Loan Mitra helps you understand and compare loan options.">
+<title>Loan Mitra | Compare loan options</title>
+<style>
+:root{--navy:#102b50;--blue:#1e5aa6;--pale:#edf4ff;--ink:#182536;--muted:#64748b;--line:#dce4ee;--green:#137a52}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:#f7f9fc;line-height:1.5}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav{max-width:1100px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;color:var(--navy)}.logo{width:38px;height:38px;border-radius:12px;background:var(--navy);color:white;display:grid;place-items:center;font-size:21px}
+nav{display:flex;align-items:center;gap:18px}nav a{color:var(--ink);text-decoration:none;font-size:.93rem;font-weight:600}.btn{border:0;border-radius:11px;padding:11px 16px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}.btn.secondary{background:#eaf1fb;color:var(--navy)}.lang{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;padding:9px 12px;font-weight:700;cursor:pointer}
+main{max-width:1100px;margin:auto;padding:28px 20px 60px}.hero{background:linear-gradient(125deg,#102b50,#1e5aa6);color:white;border-radius:24px;padding:42px;display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center;overflow:hidden}
+.eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:#c9dcf7;font-weight:800}.hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;margin:12px 0}.hero p{color:#e0ebfb;max-width:560px}.hero-card{background:#fff;color:var(--ink);padding:22px;border-radius:18px;box-shadow:0 16px 40px #081b3540}.hero-card strong{display:block;color:var(--navy);font-size:1.15rem}.hero-card small{color:var(--muted)}.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.quick{background:var(--pale);border-radius:12px;padding:13px;color:var(--navy);font-weight:700}
+section{margin-top:42px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:17px}.section-head h2{margin:0;color:var(--navy);font-size:1.65rem}.section-head p{margin:4px 0 0;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.loan-card,.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px}.loan-icon{width:46px;height:46px;border-radius:14px;background:var(--pale);display:grid;place-items:center;font-size:24px}.loan-card h3{margin:12px 0 5px;color:var(--navy)}.loan-card p{font-size:.9rem;color:var(--muted);min-height:43px}.loan-card button{margin-top:8px}
+.calculator{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{margin:16px 0}.field label{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:.94rem}.field output{color:var(--blue)}input[type=range]{width:100%;accent-color:var(--blue);margin-top:12px}input[type=number]{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit}.result{background:var(--navy);color:#fff;border-radius:17px;padding:24px;display:flex;flex-direction:column;justify-content:center}.result small{color:#c9dcf7}.emi{font-size:2.5rem;font-weight:800;margin:4px 0 18px}.result-row{display:flex;justify-content:space-between;border-top:1px solid #ffffff35;padding:10px 0;color:#e8f0fb}
+.note{background:#fff8e8;border:1px solid #f0dfb7;color:#6e531b;padding:14px 16px;border-radius:12px;font-size:.88rem;margin-top:18px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px}.step b{color:var(--blue);font-size:1.1rem}
+footer{background:#0b203b;color:#dce8f8;padding:30px 20px}footer .inner{max-width:1100px;margin:auto}footer a{color:#fff}
+@media(max-width:760px){nav{gap:10px}nav a{display:none}.hero{grid-template-columns:1fr;padding:27px}.cards{grid-template-columns:repeat(2,1fr)}.calculator{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.section-head{display:block}}
+@media(max-width:420px){.cards{grid-template-columns:1fr}.nav{padding:12px}.brand{font-size:1rem}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="brand"><span class="logo">₹</span> Loan Mitra</div>
+  <nav><a href="#loans" data-en="Loan types" data-hi="लोन के प्रकार">Loan types</a><a href="#calculator" data-en="EMI calculator" data-hi="EMI कैलकुलेटर">EMI calculator</a><a href="#eligibility" data-en="Eligibility" data-hi="पात्रता">Eligibility</a><a href="#how" data-en="How it works" data-hi="कैसे काम करता है">How it works</a></nav>
+  <button class="lang" id="langBtn" type="button">हिन्दी</button>
+</div></header>
+<main>
+  <div class="hero">
+    <div>
+      <div class="eyebrow" data-en="A clearer way to explore loans" data-hi="लोन विकल्प समझने का आसान तरीका">A clearer way to explore loans</div>
+      <h1 data-en="Find a loan that fits your needs." data-hi="अपनी ज़रूरत के अनुसार लोन विकल्प खोजें।">Find a loan that fits your needs.</h1>
+      <p data-en="Explore loan categories, estimate your monthly EMI and compare lender terms before you apply." data-hi="लोन के प्रकार देखें, अपनी मासिक EMI का अनुमान लगाएँ और आवेदन से पहले अलग-अलग ऋणदाताओं की शर्तों की तुलना करें।">Explore loan categories, estimate your monthly EMI and compare lender terms before you apply.</p>
+      <a href="#loans"><button class="btn" data-en="Explore loan types →" data-hi="लोन के विकल्प देखें →">Explore loan types →</button></a>
+    </div>
+    <div class="hero-card">
+      <strong data-en="Start with an estimate" data-hi="अनुमान से शुरुआत करें">Start with an estimate</strong>
+      <small data-en="Use the free EMI calculator" data-hi="मुफ़्त EMI कैलकुलेटर का उपयोग करें">Use the free EMI calculator</small>
+      <div class="quick-grid">
+        <div class="quick">👤 <span data-en="Personal" data-hi="पर्सनल">Personal</span></div>
+        <div class="quick">🏪 <span data-en="Business" data-hi="बिज़नेस">Business</span></div>
+        <div class="quick">🏠 <span data-en="Home" data-hi="होम">Home</span></div>
+        <div class="quick">🚗 <span data-en="Vehicle" data-hi="वाहन">Vehicle</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="loans">
+    <div class="section-head"><div><h2 data-en="Explore loan categories" data-hi="लोन की श्रेणियाँ देखें">Explore loan categories</h2><p data-en="Choose the type that best matches your requirement." data-hi="अपनी ज़रूरत के अनुसार लोन का प्रकार चुनें।">Choose the type that best matches your requirement.</p></div></div>
+    <div class="cards">
+      <article class="loan-card"><div class="loan-icon">👤</div><h3 data-en="Personal loan" data-hi="पर्सनल लोन">Personal loan</h3><p data-en="For planned expenses and personal needs." data-hi="निजी ज़रूरतों और नियोजित खर्चों के लिए।">For planned expenses and personal needs.</p><button class="btn secondary choose" data-type="Personal Loan" data-hi-type="पर्सनल लोन" data-en="Check options" data-hi="विकल्प देखें">Check options</button></article>
+      <article class="loan-card"><div class="loan-icon">🏪</div><h3 data-en="Business loan" data-hi="बिज़नेस लोन">Business loan</h3><p data-en="For eligible business expenses and growth." data-hi="व्यवसाय के योग्य खर्चों और विस्तार के लिए।">For eligible business expenses and growth.</p><button class="btn secondary choose" data-type="Business Loan" data-hi-type="बिज़नेस लोन" data-en="Check options" data-hi="विकल्प देखें">Check options</button></article>
+      <article class="loan-card"><div class="loan-icon">🏠</div><h3 data-en="Home loan" data-hi="होम लोन">Home loan</h3><p data-en="Explore financing for buying or building a home." data-hi="घर खरीदने या बनाने के लिए वित्त विकल्प देखें।">Explore financing for buying or building a home.</p><button class="btn secondary choose" data-type="Home Loan" data-hi-type="होम लोन" data-en="Check options" data-hi="विकल्प देखें">Check options</button></article>
+      <article class="loan-card"><div class="loan-icon">🚗</div><h3 data-en="Vehicle loan" data-hi="वाहन लोन">Vehicle loan</h3><p data-en="Explore finance options for a vehicle purchase." data-hi="वाहन खरीदने के लिए वित्त विकल्प देखें।">Explore finance options for a vehicle purchase.</p><button class="btn secondary choose" data-type="Vehicle Loan" data-hi-type="वाहन लोन" data-en="Check options" data-hi="विकल्प देखें">Check options</button></article>
+    </div>
+  </section>
+
+  <section id="calculator">
+    <div class="section-head"><div><h2 data-en="EMI calculator" data-hi="EMI कैलकुलेटर">EMI calculator</h2><p data-en="Estimate your monthly instalment. Actual lender terms may differ." data-hi="अपनी मासिक किस्त का अनुमान लगाएँ। वास्तविक ऋणदाता की शर्तें अलग हो सकती हैं।">Estimate your monthly instalment. Actual lender terms may differ.</p></div></div>
+    <div class="calculator">
+      <div class="panel">
+        <div class="field"><label for="amount"><span data-en="Loan amount" data-hi="लोन राशि">Loan amount</span><output id="amountOut">₹2,00,000</output></label><input id="amount" type="range" min="10000" max="5000000" step="5000" value="200000"></div>
+        <div class="field"><label for="rate"><span data-en="Annual interest rate" data-hi="वार्षिक ब्याज दर">Annual interest rate</span><output id="rateOut">12%</output></label><input id="rate" type="range" min="1" max="36" step=".25" value="12"></div>
+        <div class="field"><label for="tenure"><span data-en="Tenure" data-hi="अवधि">Tenure</span><output id="tenureOut">36 months</output></label><input id="tenure" type="range" min="3" max="360" step="1" value="36"></div>
+        <div class="field"><label for="manualAmount" data-en="Or enter amount (₹)" data-hi="या राशि दर्ज करें (₹)">Or enter amount (₹)</label><input id="manualAmount" type="number" min="1000" max="100000000" value="200000"></div>
+      </div>
+      <div class="result" aria-live="polite">
+        <small data-en="Estimated monthly EMI" data-hi="अनुमानित मासिक EMI">Estimated monthly EMI</small><div class="emi" id="emi">₹6,643</div>
+        <div class="result-row"><span data-en="Principal" data-hi="मूल राशि">Principal</span><b id="principal">₹2,00,000</b></div>
+        <div class="result-row"><span data-en="Total interest" data-hi="कुल ब्याज">Total interest</span><b id="interest">₹39,148</b></div>
+        <div class="result-row"><span data-en="Total repayment" data-hi="कुल भुगतान">Total repayment</span><b id="total">₹2,39,148</b></div>
+      </div>
+    </div>
+    <div class="note" data-en="This calculator is an illustration only. It does not check eligibility, guarantee approval or represent an offer from any bank/NBFC. Fees, APR, taxes and lender-specific terms are not included." data-hi="यह कैलकुलेटर केवल अनुमान देता है। यह पात्रता की जाँच नहीं करता, मंज़ूरी की गारंटी नहीं देता और किसी बैंक/NBFC का प्रस्ताव नहीं है। शुल्क, APR, कर और ऋणदाता की विशेष शर्तें इसमें शामिल नहीं हैं।">This calculator is an illustration only. It does not check eligibility, guarantee approval or represent an offer from any bank/NBFC. Fees, APR, taxes and lender-specific terms are not included.</div>
+  </section>
+
+
+  <section id="eligibility">
+    <div class="section-head"><div><h2 data-en="Quick loan enquiry" data-hi="लोन की शुरुआती जानकारी">Quick loan enquiry</h2><p data-en="Share basic details to see an illustrative affordability estimate. This is not a lender eligibility decision." data-hi="अनुमानित भुगतान क्षमता देखने के लिए सामान्य जानकारी दें। यह ऋणदाता का पात्रता निर्णय नहीं है।">Share basic details to see an illustrative affordability estimate. This is not a lender eligibility decision.</p></div></div>
+    <div class="calculator">
+      <form class="panel" id="eligibilityForm">
+        <div class="field"><label for="fullName" data-en="Name" data-hi="नाम">Name</label><input id="fullName" type="text" minlength="2" maxlength="70" autocomplete="name" required placeholder="Your name"></div>
+        <div class="field"><label for="loanKind" data-en="Loan type" data-hi="लोन का प्रकार">Loan type</label><select id="loanKind" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit"><option>Personal Loan</option><option>Business Loan</option><option>Home Loan</option><option>Vehicle Loan</option></select></div>
+        <div class="field"><label for="monthlyIncome" data-en="Approx. monthly income (₹)" data-hi="लगभग मासिक आय (₹)">Approx. monthly income (₹)</label><input id="monthlyIncome" type="number" min="0" max="100000000" required placeholder="e.g. 30000"></div>
+        <div class="field"><label for="requested" data-en="Loan amount requested (₹)" data-hi="कितनी राशि चाहिए (₹)">Loan amount requested (₹)</label><input id="requested" type="number" min="1000" max="100000000" required placeholder="e.g. 200000"></div>
+        <div class="field"><label for="workType" data-en="Work type" data-hi="काम का प्रकार">Work type</label><select id="workType" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit"><option value="salaried">Salaried</option><option value="self">Self-employed</option><option value="other">Other</option></select></div>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--muted)"><input id="consent" type="checkbox" required style="margin-top:4px"><span data-en="I understand this demo does not submit or save my details and is not a loan approval or offer." data-hi="मैं समझता/समझती हूँ कि यह डेमो मेरी जानकारी जमा या सेव नहीं करता और यह लोन मंज़ूरी या ऑफर नहीं है।">I understand this demo does not submit or save my details and is not a loan approval or offer.</span></label>
+        <button class="btn" type="submit" style="margin-top:16px" data-en="View indicative estimate" data-hi="अनुमान देखें">View indicative estimate</button>
+      </form>
+      <div class="result" id="eligibilityResult" aria-live="polite">
+        <small data-en="Your estimate will appear here" data-hi="आपका अनुमान यहाँ दिखेगा">Your estimate will appear here</small>
+        <div style="font-size:1.25rem;font-weight:800;margin:12px 0" id="estimateTitle" data-en="Ready when you are" data-hi="जब चाहें शुरू करें">Ready when you are</div>
+        <p id="estimateText" style="color:#e8f0fb" data-en="Enter the basic details. We will show a simple affordability illustration only." data-hi="सामान्य जानकारी भरें। हम केवल भुगतान क्षमता का एक साधारण अनुमान दिखाएँगे।">Enter the basic details. We will show a simple affordability illustration only.</p>
+      </div>
+    </div>
+    <div class="note" data-en="Privacy note: This demo processes the form only in your browser; it does not send details to a server or store them. Do not enter PAN, Aadhaar, bank account details, passwords or OTPs. A real service needs secure backend systems, clear consent, a privacy notice and authorised lender partnerships." data-hi="गोपनीयता: यह डेमो जानकारी केवल आपके ब्राउज़र में प्रोसेस करता है; सर्वर पर नहीं भेजता और सेव नहीं करता। PAN, आधार, बैंक विवरण, पासवर्ड या OTP न भरें। वास्तविक सेवा के लिए सुरक्षित बैकएंड, स्पष्ट सहमति, गोपनीयता सूचना और अधिकृत ऋणदाता साझेदारी आवश्यक है।">Privacy note: This demo processes the form only in your browser; it does not send details to a server or store them. Do not enter PAN, Aadhaar, bank account details, passwords or OTPs. A real service needs secure backend systems, clear consent, a privacy notice and authorised lender partnerships.</div>
+  </section>
+
+  <section id="how">
+    <div class="section-head"><div><h2 data-en="How Loan Mitra works" data-hi="Loan Mitra कैसे काम करता है">How Loan Mitra works</h2><p data-en="A simple journey, with clear information at every step." data-hi="हर चरण में स्पष्ट जानकारी के साथ आसान प्रक्रिया।">A simple journey, with clear information at every step.</p></div></div>
+    <div class="steps">
+      <div class="step"><b>01</b><h3 data-en="Tell us your need" data-hi="अपनी ज़रूरत बताएँ">Tell us your need</h3><p data-en="Select a loan category and amount." data-hi="लोन की श्रेणी और राशि चुनें।">Select a loan category and amount.</p></div>
+      <div class="step"><b>02</b><h3 data-en="Compare transparently" data-hi="पारदर्शी तुलना करें">Compare transparently</h3><p data-en="Review APR, fees, tenure and total repayment when partner offers are available." data-hi="पार्टनर ऑफर उपलब्ध होने पर APR, शुल्क, अवधि और कुल भुगतान देखें।">Review APR, fees, tenure and total repayment when partner offers are available.</p></div>
+      <div class="step"><b>03</b><h3 data-en="Choose and apply" data-hi="चुनें और आवेदन करें">Choose and apply</h3><p data-en="Continue through the authorised lender's application process." data-hi="अधिकृत ऋणदाता की आवेदन प्रक्रिया से आगे बढ़ें।">Continue through the authorised lender's application process.</p></div>
+    </div>
+  </section>
+</main>
+<footer><div class="inner"><b>Loan Mitra</b><p data-en="An independent loan comparison concept. Loan approval, rates and terms are decided by the respective regulated lender." data-hi="एक स्वतंत्र लोन तुलना सेवा की अवधारणा। लोन की मंज़ूरी, दरें और शर्तें संबंधित विनियमित ऋणदाता तय करता है।">An independent loan comparison concept. Loan approval, rates and terms are decided by the respective regulated lender.</p><small>© <span id="year"></span> Loan Mitra · <span data-en="Prototype — not accepting applications yet." data-hi="प्रोटोटाइप — अभी आवेदन स्वीकार नहीं किए जा रहे हैं।">Prototype — not accepting applications yet.</span></small></div></footer>
+<script>
+const $=id=>document.getElementById(id);let lang='en';
+const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Math.round(n));
+function calculate(){
+ const P=Number($('amount').value), annual=Number($('rate').value), n=Number($('tenure').value), r=annual/1200;
+ const emi=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+ const total=emi*n, interest=total-P;
+ $('amountOut').textContent=money(P);$('rateOut').textContent=annual+'%';
+ $('tenureOut').textContent=n+(lang==='hi'?' महीने':' months');
+ $('emi').textContent=money(emi);$('principal').textContent=money(P);
+ $('interest').textContent=money(interest);$('total').textContent=money(total);
+ $('manualAmount').value=P;
+}
+['amount','rate','tenure'].forEach(id=>$(id).addEventListener('input',calculate));
+$('manualAmount').addEventListener('change',()=>{let v=Math.max(1000,Math.min(100000000,Number($('manualAmount').value)||1000));$('amount').value=Math.min(5000000,v);calculate();});
+$('langBtn').addEventListener('click',()=>{
+ lang=lang==='en'?'hi':'en';document.documentElement.lang=lang;
+ document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=el.dataset[lang]});
+ document.querySelectorAll('.choose').forEach(el=>el.textContent=el.dataset[lang]);
+ $('langBtn').textContent=lang==='en'?'हिन्दी':'English';calculate();
+});
+document.querySelectorAll('.choose').forEach(btn=>btn.addEventListener('click',()=>{
+ const type=lang==='hi'?btn.dataset.hiType:btn.dataset.type;
+ alert((lang==='hi'?'आपने चुना: ':'Selected: ')+type+'\n'+(lang==='hi'?'लाइव ऋणदाता ऑफर उपलब्ध होने के बाद आवेदन सुविधा जोड़ी जाएगी।':'Live lender offers and application links will be added after partner integration.'));
+}));
+
+$('eligibilityForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const nm=$('fullName').value.trim(), income=Number($('monthlyIncome').value), ask=Number($('requested').value);
+ if(!nm || income<=0 || ask<1000){return;}
+ // Educational illustration only: assumes an illustrative 30% monthly-income EMI ceiling.
+ const cap=income*.30, annual=12/1200, months=36;
+ const maxPrincipal=cap*(Math.pow(1+annual,months)-1)/(annual*Math.pow(1+annual,months));
+ $('estimateTitle').textContent=lang==='hi'?'शुरुआती अनुमान':'Indicative illustration';
+ $('estimateText').textContent=(lang==='hi'
+  ? 'नमस्ते '+nm+'। 36 महीने और काल्पनिक 12% वार्षिक ब्याज पर 30% आय-आधारित EMI उदाहरण लगभग '+money(cap)+' प्रति माह है। यह बैंक की पात्रता जाँच नहीं है।'
+  : 'Hello '+nm+'. At an illustrative 12% annual rate over 36 months, a sample EMI budget of 30% of the income is about '+money(cap)+' per month. This is not a lender eligibility check.')+
+  (ask>maxPrincipal?(lang==='hi'?' दर्ज राशि इस उदाहरण की अनुमानित सीमा से अधिक है।':' The requested amount is above this example estimate.'):(lang==='hi'?' यह केवल गणितीय उदाहरण है।':' This is only a mathematical illustration.'));
+});
+
+$('year').textContent=new Date().getFullYear();calculate();
+</script>
+</body>
+</html>
