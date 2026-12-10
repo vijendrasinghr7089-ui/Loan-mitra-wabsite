@@ -3,67 +3,126 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Loan Mitra Admin</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-body{font-family:Arial;background:#f1f5f9;margin:0;color:#172554}
-header{background:#123b70;color:white;padding:20px}
-main{max-width:800px;margin:25px auto;padding:15px}
-.card{background:white;padding:20px;margin:15px 0;border-radius:12px}
-input,button,select{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
-button{background:#1769aa;color:white;border:0;border-radius:7px}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:20px;
+  font-family:Arial,sans-serif;
+  background:#f1f5f9;
+  color:#172033;
+}
+.container{max-width:850px;margin:auto}
+.card{
+  background:white;
+  padding:20px;
+  margin:15px 0;
+  border-radius:12px;
+  box-shadow:0 2px 10px #00000010;
+}
+h1,h2{color:#123b70}
+input,select,button{
+  width:100%;
+  padding:12px;
+  margin:7px 0;
+  border:1px solid #ccd3df;
+  border-radius:7px;
+  font-size:15px;
+}
+button{
+  background:#1456a0;
+  color:white;
+  border:0;
+  cursor:pointer;
+  font-weight:bold;
+}
+button:hover{background:#0d3e78}
+.logout{background:#b42318}
+.message{color:#b42318;overflow-wrap:anywhere}
+.offer,.enquiry{
+  padding:12px;
+  margin:10px 0;
+  border:1px solid #ddd;
+  border-radius:8px;
+  overflow-wrap:anywhere;
+}
+.small{color:#64748b;font-size:13px}
 .hidden{display:none}
 </style>
 </head>
+
 <body>
-<header>
-<h2>Loan Mitra Admin</h2>
-<p>Secure Administration Panel</p>
-</header>
-<main>
-<div id="login" class="card">
+<div class="container">
+
+<h1>Loan Mitra Admin Panel</h1>
+
+<!-- LOGIN -->
+<div class="card" id="loginBox">
 <h2>Admin Login</h2>
-<input id="email" type="email" placeholder="Admin Email">
-<input id="password" type="password" placeholder="Password">
-<button onclick="loginAdmin()">Login</button>
-<p id="message"></p>
+
+<input type="email" id="email" placeholder="Admin Email">
+<input type="password" id="password" placeholder="Password">
+
+<button id="loginBtn" onclick="login()">Login</button>
+<p id="loginMessage" class="message"></p>
 </div>
 
+<!-- DASHBOARD -->
 <div id="dashboard" class="hidden">
-<div class="card">
-<h2>Welcome Admin!</h2>
-<button onclick="logoutAdmin()">Logout</button>
-</div>
 
 <div class="card">
-<h3>Add Loan Offer</h3>
-<input id="lender" placeholder="Bank / NBFC Name">
-<select id="type">
-<option>Personal Loan</option>
-<option>Business Loan</option>
-<option>Home Loan</option>
-<option>Vehicle Loan</option>
-</select>
-<input id="rate" type="number" step="0.01" placeholder="Minimum Interest Rate (%)">
-<input id="maxrate" type="number" step="0.01" placeholder="Maximum Interest Rate (%)">
-<input id="fee" placeholder="Processing Fee">
-<input id="source" type="url" placeholder="Official offer source URL">
+<h2>Welcome to Loan Mitra</h2>
+<p>Admin Dashboard</p>
+<button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<!-- ADD LOAN OFFER -->
+<div class="card">
+<h2>Add Loan Offer</h2>
+
+<input id="lenderName" placeholder="Bank / NBFC Name">
+
+<input id="loanType" placeholder="Loan Type (Personal, Home, Business)">
+
+<input type="number" id="rateMin" placeholder="Minimum Interest Rate (%)" step="0.01">
+
+<input type="number" id="rateMax" placeholder="Maximum Interest Rate (%)" step="0.01">
+
+<input id="processingFee" placeholder="Processing Fee">
+
+<input type="url" id="sourceUrl" placeholder="Official Source URL">
+
+<label>
+<input type="checkbox" id="isActive" checked style="width:auto">
+ Active Offer
+</label>
+
 <button onclick="addOffer()">Save Loan Offer</button>
-<p id="offerMessage"></p>
+<p id="offerMessage" class="message"></p>
 </div>
 
+<!-- LOAN OFFERS -->
 <div class="card">
-<h3>Loan Offers</h3>
-<div id="offers">Loading...</div>
+<h2>Loan Offers</h2>
+<button onclick="loadOffers()">Refresh Offers</button>
+<div id="offersList">Loading...</div>
 </div>
 
+<!-- ENQUIRIES -->
 <div class="card">
-<h3>Customer Enquiries</h3>
-<div id="enquiries">Loading...</div>
+<h2>Customer Enquiries</h2>
+<p class="small">Customer contact details and income are not displayed here.</p>
+<button onclick="loadEnquiries()">Refresh Enquiries</button>
+<div id="enquiriesList">Loading...</div>
+</div>
+
 </div>
 </div>
-</main>
 
 <script>
 const SUPABASE_URL = "https://gkxirqotoypkjfgtvpbu.supabase.co";
@@ -74,83 +133,201 @@ const db = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-async function loginAdmin(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- const msg=document.getElementById("message");
- msg.textContent="Checking login...";
- const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error){msg.textContent=error.message;return;}
- const {data:admin,error:checkError}=await db
- .from("admin_users").select("user_id")
- .eq("user_id",data.user.id).maybeSingle();
-
- if(checkError || !admin){
-  await db.auth.signOut();
-  msg.textContent="This account is not an authorized admin.";
-  return;
- }
- document.getElementById("login").classList.add("hidden");
- document.getElementById("dashboard").classList.remove("hidden");
- loadData();
+function showMessage(id,message){
+  document.getElementById(id).textContent = message;
 }
 
-async function logoutAdmin(){
- await db.auth.signOut();
- location.reload();
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, function(char){
+    return {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    }[char];
+  });
 }
 
-async function loadData(){
- const {data:offers,error}=await db.from("loan_offers")
- .select("*").order("created_at",{ascending:false});
- document.getElementById("offers").textContent=error
- ? "Could not load offers."
- : (offers.length ? offers.map(o=>
- `${o.lender_name} — ${o.loan_type} — ${o.interest_rate_min ?? "N/A"}% to ${o.interest_rate_max ?? "N/A"}%`
- ).join("\n") : "No offers added yet.");
+// ADMIN LOGIN
+async function login(){
 
- const {data:enquiries,error:e}=await db.from("loan_enquiries")
- .select("customer_name,loan_type,status,created_at")
- .order("created_at",{ascending:false});
- document.getElementById("enquiries").textContent=e
- ? "Could not load enquiries."
- : (enquiries.length ? enquiries.map(x=>
- `${x.customer_name} — ${x.loan_type} — ${x.status}`
- ).join("\n") : "No enquiries yet.");
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  showMessage("loginMessage","Checking login...");
+
+  if(!email || !password){
+    showMessage("loginMessage","Please enter email and password.");
+    return;
+  }
+
+  const {data,error} = await db.auth.signInWithPassword({
+    email:email,
+    password:password
+  });
+
+  if(error){
+    showMessage("loginMessage","Login Error: " + error.message);
+    return;
+  }
+
+  const {data:admin,error:checkError} = await db
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id",data.user.id)
+    .maybeSingle();
+
+  if(checkError){
+    showMessage("loginMessage","Database Error: " + checkError.message);
+    await db.auth.signOut();
+    return;
+  }
+
+  if(!admin){
+    await db.auth.signOut();
+    showMessage("loginMessage","Admin record not found.");
+    return;
+  }
+
+  document.getElementById("loginBox").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+
+  showMessage("loginMessage","");
+  loadOffers();
+  loadEnquiries();
 }
 
+// ADD LOAN OFFER
 async function addOffer(){
- const msg=document.getElementById("offerMessage");
- const name=document.getElementById("lender").value.trim();
- const min=document.getElementById("rate").value;
- const max=document.getElementById("maxrate").value;
- const fee=document.getElementById("fee").value.trim();
- const source=document.getElementById("source").value.trim();
 
- if(!name){msg.textContent="Enter lender name.";return;}
- if(min && max && Number(max)<Number(min)){
-  msg.textContent="Maximum rate must be at least the minimum rate.";return;
- }
+  const lender = document.getElementById("lenderName").value.trim();
+  const type = document.getElementById("loanType").value.trim();
+  const minRate = document.getElementById("rateMin").value;
+  const maxRate = document.getElementById("rateMax").value;
+  const fee = document.getElementById("processingFee").value.trim();
+  const url = document.getElementById("sourceUrl").value.trim();
+  const active = document.getElementById("isActive").checked;
 
- const {error}=await db.from("loan_offers").insert({
-  lender_name:name,
-  loan_type:document.getElementById("type").value,
-  interest_rate_min:min?Number(min):null,
-  interest_rate_max:max?Number(max):null,
-  processing_fee:fee||null,
-  source_url:source||null,
-  is_active:false
- });
- if(error){msg.textContent="Save failed: "+error.message;return;}
- msg.textContent="Offer saved as inactive. Verify details before publishing.";
- document.getElementById("lender").value="";
- document.getElementById("rate").value="";
- document.getElementById("maxrate").value="";
- document.getElementById("fee").value="";
- document.getElementById("source").value="";
- loadData();
+  if(!lender || !type || minRate === "" || maxRate === ""){
+    showMessage("offerMessage","Please fill all required fields.");
+    return;
+  }
+
+  if(Number(minRate) < 0 || Number(maxRate) < Number(minRate)){
+    showMessage("offerMessage","Please check the interest rates.");
+    return;
+  }
+
+  const offer = {
+    lender_name:lender,
+    loan_type:type,
+    interest_rate_min:Number(minRate),
+    interest_rate_max:Number(maxRate),
+    processing_fee:fee || null,
+    source_url:url || null,
+    is_active:active
+  };
+
+  const {error} = await db
+    .from("loan_offers")
+    .insert([offer]);
+
+  if(error){
+    showMessage("offerMessage","Save Error: " + error.message);
+    return;
+  }
+
+  showMessage("offerMessage","Loan offer saved successfully!");
+
+  document.getElementById("lenderName").value="";
+  document.getElementById("loanType").value="";
+  document.getElementById("rateMin").value="";
+  document.getElementById("rateMax").value="";
+  document.getElementById("processingFee").value="";
+  document.getElementById("sourceUrl").value="";
+  document.getElementById("isActive").checked=true;
+
+  loadOffers();
+}
+
+// LOAD LOAN OFFERS
+async function loadOffers(){
+
+  const list = document.getElementById("offersList");
+  list.textContent = "Loading offers...";
+
+  const {data,error} = await db
+    .from("loan_offers")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    list.textContent = "Offers Error: " + error.message;
+    return;
+  }
+
+  if(!data || data.length===0){
+    list.textContent = "No loan offers found.";
+    return;
+  }
+
+  list.innerHTML = data.map(offer => `
+    <div class="offer">
+      <strong>${escapeHTML(offer.lender_name)}</strong>
+      <p>Type: ${escapeHTML(offer.loan_type)}</p>
+      <p>Interest: ${escapeHTML(offer.interest_rate_min)}% - ${escapeHTML(offer.interest_rate_max)}%</p>
+      <p>Processing Fee: ${escapeHTML(offer.processing_fee || "Not specified")}</p>
+      <p>Status: ${offer.is_active ? "Active" : "Inactive"}</p>
+      <p class="small">Offer ID: ${escapeHTML(offer.id)}</p>
+    </div>
+  `).join("");
+}
+
+// LOAD CUSTOMER ENQUIRIES
+async function loadEnquiries(){
+
+  const list = document.getElementById("enquiriesList");
+  list.textContent = "Loading enquiries...";
+
+  const {data,error} = await db
+    .from("loan_enquiries")
+    .select("id,customer_name,loan_type,requested_amount,status,created_at")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    list.textContent = "Enquiry Error: " + error.message;
+    return;
+  }
+
+  if(!data || data.length===0){
+    list.textContent = "No enquiries found.";
+    return;
+  }
+
+  list.innerHTML = data.map(item => `
+    <div class="enquiry">
+      <strong>${escapeHTML(item.customer_name)}</strong>
+      <p>Loan Type: ${escapeHTML(item.loan_type)}</p>
+      <p>Amount: ₹${escapeHTML(item.requested_amount)}</p>
+      <p>Status: ${escapeHTML(item.status)}</p>
+      <p class="small">${escapeHTML(item.created_at)}</p>
+    </div>
+  `).join("");
+}
+
+// LOGOUT
+async function logout(){
+
+  await db.auth.signOut();
+
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("loginBox").classList.remove("hidden");
+
+  document.getElementById("password").value="";
+  showMessage("loginMessage","You have logged out.");
 }
 </script>
+
 </body>
 </html>
-
