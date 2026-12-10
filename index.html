@@ -148,19 +148,58 @@ document.querySelectorAll('.choose').forEach(btn=>btn.addEventListener('click',(
  alert((lang==='hi'?'आपने चुना: ':'Selected: ')+type+'\n'+(lang==='hi'?'लाइव ऋणदाता ऑफर उपलब्ध होने के बाद आवेदन सुविधा जोड़ी जाएगी।':'Live lender offers and application links will be added after partner integration.'));
 }));
 
-$('eligibilityForm').addEventListener('submit',e=>{
- e.preventDefault();
- const nm=$('fullName').value.trim(), income=Number($('monthlyIncome').value), ask=Number($('requested').value);
- if(!nm || income<=0 || ask<1000){return;}
- // Educational illustration only: assumes an illustrative 30% monthly-income EMI ceiling.
- const cap=income*.30, annual=12/1200, months=36;
- const maxPrincipal=cap*(Math.pow(1+annual,months)-1)/(annual*Math.pow(1+annual,months));
- $('estimateTitle').textContent=lang==='hi'?'शुरुआती अनुमान':'Indicative illustration';
- $('estimateText').textContent=(lang==='hi'
-  ? 'नमस्ते '+nm+'। 36 महीने और काल्पनिक 12% वार्षिक ब्याज पर 30% आय-आधारित EMI उदाहरण लगभग '+money(cap)+' प्रति माह है। यह बैंक की पात्रता जाँच नहीं है।'
-  : 'Hello '+nm+'. At an illustrative 12% annual rate over 36 months, a sample EMI budget of 30% of the income is about '+money(cap)+' per month. This is not a lender eligibility check.')+
-  (ask>maxPrincipal?(lang==='hi'?' दर्ज राशि इस उदाहरण की अनुमानित सीमा से अधिक है।':' The requested amount is above this example estimate.'):(lang==='hi'?' यह केवल गणितीय उदाहरण है।':' This is only a mathematical illustration.'));
+
+const enquiryDb = window.supabase.createClient(
+  "https://gkxirqotoypkjfgtvpbu.supabase.co",
+  "sb_publishable_kz2S6o5rYSL0Omcs0ROmDg_FwUTEiDS"
+);
+
+$('eligibilityForm').addEventListener('submit', async e => {
+  e.preventDefault();
+
+  const nm = $('fullName').value.trim();
+  const phone = $('customerPhone').value.trim();
+  const income = Number($('monthlyIncome').value);
+  const ask = Number($('requested').value);
+  const loanType = $('loanKind').value;
+  const consent = $('consent').checked;
+
+  if (!nm || !/^[6-9][0-9]{9}$/.test(phone) ||
+      income <= 0 || ask < 1000 || !consent) {
+    alert('Please check your details and give consent.');
+    return;
+  }
+
+  const submitBtn = document.querySelector(
+    '#eligibilityForm button[type="submit"]'
+  );
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Submitting...';
+
+  const { error } = await enquiryDb
+    .from('loan_enquiries')
+    .insert([{
+      customer_name: nm,
+      phone: phone,
+      loan_type: loanType,
+      requested_amount: ask,
+      monthly_income: income,
+      consent: true
+    }]);
+
+  submitBtn.disabled = false;
+  submitBtn.textContent = 'View indicative estimate';
+
+  if (error) {
+    alert('Enquiry Error: ' + error.message);
+    return;
+  }
+
+  alert('Your demo enquiry has been submitted successfully!');
+
+  $('eligibilityForm').reset();
 });
+  
 
 $('year').textContent=new Date().getFullYear();calculate();
 </script>
