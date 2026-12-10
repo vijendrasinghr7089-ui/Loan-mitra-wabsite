@@ -84,6 +84,18 @@ footer{background:#0b203b;color:#dce8f8;padding:30px 20px}footer .inner{max-widt
     <div class="calculator">
       <form class="panel" id="eligibilityForm">
         <div class="field"><label for="fullName" data-en="Name" data-hi="नाम">Name</label><input id="fullName" type="text" minlength="2" maxlength="70" autocomplete="name" required placeholder="Your name"></div>
+       
+<div class="field">
+  <label for="customerPhone">Mobile Number</label>
+  <input id="customerPhone" type="tel"
+    inputmode="numeric"
+    pattern="[6-9][0-9]{9}"
+    minlength="10"
+    maxlength="10"
+    autocomplete="tel"
+    required
+    placeholder="Enter 10-digit mobile number">
+</div>
         <div class="field"><label for="loanKind" data-en="Loan type" data-hi="लोन का प्रकार">Loan type</label><select id="loanKind" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit"><option>Personal Loan</option><option>Business Loan</option><option>Home Loan</option><option>Vehicle Loan</option></select></div>
         <div class="field"><label for="monthlyIncome" data-en="Approx. monthly income (₹)" data-hi="लगभग मासिक आय (₹)">Approx. monthly income (₹)</label><input id="monthlyIncome" type="number" min="0" max="100000000" required placeholder="e.g. 30000"></div>
         <div class="field"><label for="requested" data-en="Loan amount requested (₹)" data-hi="कितनी राशि चाहिए (₹)">Loan amount requested (₹)</label><input id="requested" type="number" min="1000" max="100000000" required placeholder="e.g. 200000"></div>
