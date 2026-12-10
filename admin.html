@@ -1,1 +1,55 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan Mitra Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f1f5f9;color:#172554}
+header{background:#123b70;color:white;padding:22px}
+main{padding:20px;max-width:900px;margin:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 8px #0001}
+.number{font-size:28px;font-weight:bold;color:#1769aa}
+h2{margin-top:28px}
+.notice{background:#fff7d6;padding:14px;border-radius:10px;color:#704b00}
+table{width:100%;border-collapse:collapse;background:white}
+td,th{padding:12px;border-bottom:1px solid #ddd;text-align:left}
+</style>
+</head>
+<body>
+<header>
+<h1>Loan Mitra</h1>
+<p>Admin Dashboard | व्यवस्थापक पैनल</p>
+</header>
+<main>
+<h2>Dashboard Overview</h2>
+<div class="cards">
+<div class="card">Total Enquiries<div class="number">0</div></div>
+<div class="card">Loan Categories<div class="number">4</div></div>
+<div class="card">Loan Offers<div class="number">0</div></div>
+</div>
+
+<h2>Loan Categories</h2>
+<div class="cards">
+<div class="card">Personal Loan</div>
+<div class="card">Business Loan</div>
+<div class="card">Home Loan</div>
+<div class="card">Vehicle Loan</div>
+</div>
+
+<h2>Recent Enquiries</h2>
+<div class="notice">
+This is a demo dashboard. No real customer data is stored here.
+यह केवल डेमो है। वास्तविक ग्राहक की जानकारी यहाँ उपलब्ध नहीं है।
+</div>
+<table>
+<tr><th>Customer</th><th>Loan Type</th><th>Status</th></tr>
+<tr><td>No records</td><td>—</td><td>—</td></tr>
+</table>
+</main>
+</body>
+</html>
+
