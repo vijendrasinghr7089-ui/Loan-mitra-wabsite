@@ -117,9 +117,19 @@ button:hover{background:#0d3e78}
 <div class="card">
 <h2>Customer Enquiries</h2>
 <p class="small">Customer contact details and income are not displayed here.</p>
+
 <button onclick="loadEnquiries()">Refresh Enquiries</button>
+
+<input
+  type="text"
+  id="enquirySearch"
+  placeholder="Search customer name..."
+  oninput="filterEnquiries()"
+  style="width:100%;padding:12px;margin:12px 0;border-radius:8px;"
+>
+
 <div id="enquiriesList">Loading...</div>
-</div>
+  
 
 </div>
 </div>
@@ -359,6 +369,23 @@ async function logout(){
   document.getElementById("password").value="";
   showMessage("loginMessage","You have logged out.");
 }
+function filterEnquiries() {
+  const search = document
+    .getElementById("enquirySearch")
+    .value.toLowerCase()
+    .trim();
+
+  const cards = document.querySelectorAll(
+    "#enquiriesList .enquiry"
+  );
+
+  cards.forEach(card => {
+    const name = card.querySelector("strong").textContent.toLowerCase();
+
+    card.style.display = name.includes(search) ? "" : "none";
+  });
+}
+  
 </script>
 
 </body>
