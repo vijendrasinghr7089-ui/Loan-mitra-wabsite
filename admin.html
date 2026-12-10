@@ -123,6 +123,14 @@ button:hover{background:#0d3e78}
 <input
   type="text"
   id="enquirySearch"
+<label for="enquiryDate">Search by Date:</label>
+<input
+  type="date"
+  id="enquiryDate"
+  onchange="filterEnquiries()"
+  style="width:100%;padding:12px;margin:12px 0;border-radius:8px;"
+>
+  
   placeholder="Search customer name..."
   oninput="filterEnquiries()"
   style="width:100%;padding:12px;margin:12px 0;border-radius:8px;"
@@ -369,22 +377,30 @@ async function logout(){
   document.getElementById("password").value="";
   showMessage("loginMessage","You have logged out.");
 }
-function filterEnquiries() {
-  const search = document
-    .getElementById("enquirySearch")
-    .value.toLowerCase()
-    .trim();
 
-  const cards = document.querySelectorAll(
-    "#enquiriesList .enquiry"
-  );
+function filterEnquiries() {
+  const search = document.getElementById("enquirySearch").value.toLowerCase().trim();
+  const selectedDate = document.getElementById("enquiryDate").value;
+
+  const cards = document.querySelectorAll("#enquiriesList .enquiry");
 
   cards.forEach(card => {
     const name = card.querySelector("strong").textContent.toLowerCase();
+    const dateText = card.querySelector(".small").textContent;
+    const enquiryDate = new Date(dateText);
 
-    card.style.display = name.includes(search) ? "" : "none";
+    const dateMatches = !selectedDate ||
+      (!isNaN(enquiryDate.getTime()) &&
+       enquiryDate.getFullYear() + "-" +
+       String(enquiryDate.getMonth() + 1).padStart(2, "0") + "-" +
+       String(enquiryDate.getDate()).padStart(2, "0") === selectedDate);
+
+    const nameMatches = name.includes(search);
+
+    card.style.display = nameMatches && dateMatches ? "" : "none";
   });
 }
+
   
 </script>
 
