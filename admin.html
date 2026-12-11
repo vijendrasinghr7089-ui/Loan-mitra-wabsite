@@ -361,10 +361,30 @@ document.getElementById("approvedCount").textContent =
       <p>Status: ${offer.is_active ? "Active" : "Inactive"}</p>
       <p class="small">Offer ID: ${escapeHTML(offer.id)}</p>
       <button onclick="editOffer('${offer.id}')">Edit Offer</button>
+      <button onclick="toggleOffer('${offer.id}', ${offer.is_active})">
+  ${offer.is_active ? "Deactivate Offer" : "Activate Offer"}
+</button>
     </div>
   `).join("");
 }
+async function toggleOffer(id, currentStatus) {
 
+  const newStatus = !currentStatus;
+
+  const { error } = await db
+    .from("loan_offers")
+    .update({ is_active: newStatus })
+    .eq("id", id);
+
+  if (error) {
+    alert("Status Update Error: " + error.message);
+    return;
+  }
+
+  alert(newStatus ? "Offer Activated!" : "Offer Deactivated!");
+
+  loadOffers();
+}
 // LOAD CUSTOMER ENQUIRIES
 async function loadEnquiries(){
 async function updateEnquiryStatus(id, newStatus) {
