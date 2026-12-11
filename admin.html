@@ -113,6 +113,24 @@ button:hover{background:#0d3e78}
   <input
   type="text"
   id="offerSearch"
+  placeholder="Search lender name..."
+  oninput="filterOffers()"
+  style="width:100%;padding:12px;margin:12px 0;border-radius:8px;"
+>
+
+<select
+  id="offerTypeFilter"
+  onchange="filterOffers()"
+  style="width:100%;padding:12px;margin:12px 0;border-radius:8px;"
+>
+  <option value="">All Loan Types</option>
+  <option value="personal loan">Personal Loan</option>
+  <option value="home loan">Home Loan</option>
+  <option value="business loan">Business Loan</option>
+</select>
+  <input
+  type="text"
+  id="offerSearch"
   placeholder="Search lender or loan type..."
   oninput="filterOffers()"
   style="width:100%;padding:12px;margin:12px 0;border-radius:8px;"
