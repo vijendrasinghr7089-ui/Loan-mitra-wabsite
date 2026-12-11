@@ -364,6 +364,9 @@ document.getElementById("approvedCount").textContent =
       <button onclick="toggleOffer('${offer.id}', ${offer.is_active})">
   ${offer.is_active ? "Deactivate Offer" : "Activate Offer"}
 </button>
+<button onclick="deleteOffer('${offer.id}')">
+  Delete Offer
+</button>
     </div>
   `).join("");
 }
@@ -385,6 +388,26 @@ async function toggleOffer(id, currentStatus) {
 
   loadOffers();
 }
+  async function deleteOffer(id) {
+  const confirmDelete = confirm(
+    "Are you sure you want to delete this loan offer?"
+  );
+
+  if (!confirmDelete) return;
+
+  const { error } = await db
+    .from("loan_offers")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    alert("Delete Error: " + error.message);
+    return;
+  }
+
+  alert("Loan Offer Deleted Successfully!");
+  loadOffers();
+  }
 // LOAD CUSTOMER ENQUIRIES
 async function loadEnquiries(){
 async function updateEnquiryStatus(id, newStatus) {
