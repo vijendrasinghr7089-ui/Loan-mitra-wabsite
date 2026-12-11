@@ -289,8 +289,7 @@ async function addOffer(){
     is_active:active
   };
 
-  const {error} = await db
-    let result;
+  let result;
 
 if (editingOfferId) {
   result = await db
@@ -312,8 +311,6 @@ const { error } = result;
 
   showMessage("offerMessage","Loan offer saved successfully!");
   editingOfferId = null;
-document.getElementById("offerSubmitBtn").textContent = "Save Loan Offer";
-editingOfferId = null;
 document.querySelector('#offerForm button').textContent = 'Save Loan Offer';
   document.getElementById("lenderName").value="";
   document.getElementById("loanType").value="";
