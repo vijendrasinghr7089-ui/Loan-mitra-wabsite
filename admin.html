@@ -117,6 +117,20 @@ button:hover{background:#0d3e78}
   oninput="filterOffers()"
   style="width:100%;padding:12px;margin:12px 0;border-radius:8px;"
 >
+  <label for="offerTypeFilter">Filter by Loan Type:</label>
+
+<select
+  id="offerTypeFilter"
+  onchange="filterOffers()"
+  style="width:100%;padding:12px;margin:12px 0;border-radius:8px;"
+>
+  <option value="">All Loans</option>
+  <option value="personal">Personal Loan</option>
+  <option value="home">Home Loan</option>
+  <option value="business">Business Loan</option>
+  <option value="education">Education Loan</option>
+  <option value="car">Car Loan</option>
+</select>
 <div id="offersList">Loading...</div>
 </div>
 
@@ -380,13 +394,20 @@ document.getElementById("approvedCount").textContent =
   function filterOffers() {
   const search = document.getElementById("offerSearch").value.toLowerCase().trim();
 
+  const selectedType = document.getElementById("offerTypeFilter").value.toLowerCase();
+
   const cards = document.querySelectorAll("#offersList .offer");
 
   cards.forEach(card => {
     const text = card.textContent.toLowerCase();
-    card.style.display = text.includes(search) ? "" : "none";
+    const typeText = card.querySelector("p").textContent.toLowerCase();
+
+    const searchMatch = text.includes(search);
+    const typeMatch = !selectedType || typeText.includes(selectedType);
+
+    card.style.display = searchMatch && typeMatch ? "" : "none";
   });
-}
+  }
 async function toggleOffer(id, currentStatus) {
 
   const newStatus = !currentStatus;
