@@ -306,6 +306,10 @@ $('year').textContent=new Date().getFullYear();calculate();
       <h3>${String(offer.lender_name || "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}</h3>
       <p>Loan Type: ${String(offer.loan_type || "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}</p>
       <p>Illustrative Interest Range: ${Number(offer.interest_rate_min)}% - ${Number(offer.interest_rate_max)}%</p>
+    <label style="display:block;margin-top:12px;">
+  <input type="checkbox" class="compareLoan">
+  Compare this Loan
+</label>
     </article>
   `).join("");
 })();
