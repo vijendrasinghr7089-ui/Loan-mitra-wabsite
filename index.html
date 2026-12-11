@@ -73,6 +73,10 @@ footer{background:#0b203b;color:#dce8f8;padding:30px 20px}footer .inner{max-widt
         <div class="result-row"><span data-en="Principal" data-hi="मूल राशि">Principal</span><b id="principal">₹2,00,000</b></div>
         <div class="result-row"><span data-en="Total interest" data-hi="कुल ब्याज">Total interest</span><b id="interest">₹39,148</b></div>
         <div class="result-row"><span data-en="Total repayment" data-hi="कुल भुगतान">Total repayment</span><b id="total">₹2,39,148</b></div>
+        <div style="margin-top:20px;padding:15px;background:#fff;border-radius:12px;">
+  <h3>Loan Repayment Breakdown</h3>
+  <canvas id="repaymentChart" height="180"></canvas>
+        </div>
       </div>
     </div>
     <div class="note" data-en="This calculator is an illustration only. It does not check eligibility, guarantee approval or represent an offer from any bank/NBFC. Fees, APR, taxes and lender-specific terms are not included." data-hi="यह कैलकुलेटर केवल अनुमान देता है। यह पात्रता की जाँच नहीं करता, मंज़ूरी की गारंटी नहीं देता और किसी बैंक/NBFC का प्रस्ताव नहीं है। शुल्क, APR, कर और ऋणदाता की विशेष शर्तें इसमें शामिल नहीं हैं।">This calculator is an illustration only. It does not check eligibility, guarantee approval or represent an offer from any bank/NBFC. Fees, APR, taxes and lender-specific terms are not included.</div>
@@ -126,14 +130,58 @@ footer{background:#0b203b;color:#dce8f8;padding:30px 20px}footer .inner{max-widt
 const $=id=>document.getElementById(id);let lang='en';
 const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Math.round(n));
 function calculate(){
- const P=Number($('amount').value), annual=Number($('rate').value), n=Number($('tenure').value), r=annual/1200;
- const emi=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
- const total=emi*n, interest=total-P;
- $('amountOut').textContent=money(P);$('rateOut').textContent=annual+'%';
- $('tenureOut').textContent=n+(lang==='hi'?' महीने':' months');
- $('emi').textContent=money(emi);$('principal').textContent=money(P);
- $('interest').textContent=money(interest);$('total').textContent=money(total);
- $('manualAmount').value=P;
+  const P = Number($('amount').value);
+  const annual = Number($('rate').value);
+  const n = Number($('tenure').value);
+  const r = annual / 1200;
+
+  const emi = r === 0 ? P / n :
+    P * r * Math.pow(1+r,n) /
+    (Math.pow(1+r,n)-1);
+
+  const total = emi * n;
+  const interest = total - P;
+
+  $('amountOut').textContent = money(P);
+  $('rateOut').textContent = annual + '%';
+  $('tenureOut').textContent =
+    n + (lang === 'hi' ? ' महीने' : ' months');
+
+  $('emi').textContent = money(emi);
+  $('principal').textContent = money(P);
+  $('interest').textContent = money(interest);
+  $('total').textContent = money(total);
+  $('manualAmount').value = P;
+
+  const canvas = document.getElementById('repaymentChart');
+
+  if (canvas && canvas.getContext) {
+    const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    const width = canvas.clientWidth || 300;
+    const height = 180;
+
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.scale(dpr, dpr);
+
+    ctx.clearRect(0, 0, width, height);
+
+    const totalAmount = P + interest;
+    const principalWidth = width * (P / totalAmount);
+    const interestWidth = width - principalWidth;
+
+    ctx.fillStyle = '#2563eb';
+    ctx.fillRect(0, 15, principalWidth, 35);
+
+    ctx.fillStyle = '#f59e0b';
+    ctx.fillRect(principalWidth, 15, interestWidth, 35);
+
+    ctx.fillStyle = '#1e293b';
+    ctx.font = '12px Arial';
+    ctx.fillText('Principal: ' + money(P), 5, 85);
+    ctx.fillText('Interest: ' + money(interest), 5, 110);
+  }
 }
 ['amount','rate','tenure'].forEach(id=>$(id).addEventListener('input',calculate));
 $('manualAmount').addEventListener('change',()=>{let v=Math.max(1000,Math.min(100000000,Number($('manualAmount').value)||1000));$('amount').value=Math.min(5000000,v);calculate();});
