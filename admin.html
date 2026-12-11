@@ -385,8 +385,8 @@ document.getElementById("approvedCount").textContent =
       <button onclick="toggleOffer('${offer.id}', ${offer.is_active})">
   ${offer.is_active ? "Deactivate Offer" : "Activate Offer"}
 </button>
-<button onclick="deleteOffer('${offer.id}')">
-  Delete Offer
+<button onclick="toggleOffer('${offer.id}', ${offer.is_active})">
+  ${offer.is_active ? "Deactivate Offer" : "Activate Offer"}
 </button>
     </div>
   `).join("");
