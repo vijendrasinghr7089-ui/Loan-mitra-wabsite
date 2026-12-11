@@ -102,7 +102,7 @@ button:hover{background:#0d3e78}
  Active Offer
 </label>
 
-<button onclick="addOffer()">Save Loan Offer</button>
+<button id="offerSubmitBtn" onclick="addOffer()">Save Loan Offer</button>
 <p id="offerMessage" class="message"></p>
 </div>
 
@@ -232,6 +232,33 @@ async function login(){
 }
 
 // ADD LOAN OFFER
+  let editingOfferId = null;
+  async function editOffer(id) {
+  const { data, error } = await db
+    .from("loan_offers")
+    .select("*")
+    .eq("id", id)
+    .single();
+
+  if (error) {
+    alert("Offer Load Error: " + error.message);
+    return;
+  }
+
+  editingOfferId = id;
+
+  document.getElementById("lenderName").value = data.lender_name || "";
+  document.getElementById("loanType").value = data.loan_type || "";
+  document.getElementById("rateMin").value = data.interest_rate_min;
+  document.getElementById("rateMax").value = data.interest_rate_max;
+  document.getElementById("processingFee").value = data.processing_fee || "";
+  document.getElementById("sourceUrl").value = data.source_url || "";
+  document.getElementById("isActive").checked = data.is_active;
+
+  document.getElementById("offerSubmitBtn").textContent = "Update Loan Offer";
+
+  alert("Offer loaded. Now edit the details and click Update Loan Offer.");
+  }
 async function addOffer(){
 
   const lender = document.getElementById("lenderName").value.trim();
@@ -263,8 +290,20 @@ async function addOffer(){
   };
 
   const {error} = await db
+    let result;
+
+if (editingOfferId) {
+  result = await db
+    .from("loan_offers")
+    .update(offer)
+    .eq("id", editingOfferId);
+} else {
+  result = await db
     .from("loan_offers")
     .insert([offer]);
+}
+
+const { error } = result;
 
   if(error){
     showMessage("offerMessage","Save Error: " + error.message);
@@ -272,7 +311,10 @@ async function addOffer(){
   }
 
   showMessage("offerMessage","Loan offer saved successfully!");
-
+  editingOfferId = null;
+document.getElementById("offerSubmitBtn").textContent = "Save Loan Offer";
+editingOfferId = null;
+document.querySelector('#offerForm button').textContent = 'Save Loan Offer';
   document.getElementById("lenderName").value="";
   document.getElementById("loanType").value="";
   document.getElementById("rateMin").value="";
@@ -321,6 +363,7 @@ document.getElementById("approvedCount").textContent =
       <p>Processing Fee: ${escapeHTML(offer.processing_fee || "Not specified")}</p>
       <p>Status: ${offer.is_active ? "Active" : "Inactive"}</p>
       <p class="small">Offer ID: ${escapeHTML(offer.id)}</p>
+      <button onclick="editOffer('${offer.id}')">Edit Offer</button>
     </div>
   `).join("");
 }
