@@ -207,6 +207,18 @@ $('year').textContent=new Date().getFullYear();calculate();
 <section id="live-loan-offers" style="padding:25px 15px;max-width:900px;margin:auto;">
   <h2>Available Loan Offers</h2>
   <p>Compare illustrative loan offers.</p>
+  <label for="homeLoanFilter">Choose Loan Type:</label>
+
+<select id="homeLoanFilter"
+  onchange="filterHomeLoans()"
+  style="width:100%;padding:12px;margin:12px 0;border-radius:8px;">
+  <option value="">All Loans</option>
+  <option value="personal">Personal Loan</option>
+  <option value="home">Home Loan</option>
+  <option value="business">Business Loan</option>
+  <option value="education">Education Loan</option>
+  <option value="car">Car Loan</option>
+</select>
   <div id="liveOffersList">Loading offers...</div>
 </section>
 
@@ -240,13 +252,28 @@ $('year').textContent=new Date().getFullYear();calculate();
   }
 
   list.innerHTML = data.map(offer => `
-    <article style="border:1px solid #ddd;padding:15px;margin:12px 0;border-radius:10px;">
+    <article class="home-loan-offer"
+  data-loan-type="${String(offer.loan_type || "").toLowerCase()}"
+  style="border:1px solid #ddd;padding:15px;margin:12px 0;border-radius:10px;">
       <h3>${String(offer.lender_name || "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}</h3>
       <p>Loan Type: ${String(offer.loan_type || "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}</p>
       <p>Illustrative Interest Range: ${Number(offer.interest_rate_min)}% - ${Number(offer.interest_rate_max)}%</p>
     </article>
   `).join("");
 })();
+  function filterHomeLoans() {
+  const selectedType = document.getElementById("homeLoanFilter").value.toLowerCase();
+
+  const cards = document.querySelectorAll("#liveOffersList .home-loan-offer");
+
+  cards.forEach(card => {
+    const loanType = card.getAttribute("data-loan-type");
+
+    const matches = !selectedType || loanType.includes(selectedType);
+
+    card.style.display = matches ? "" : "none";
+  });
+  }
 </script>
 </body>
 </html>
