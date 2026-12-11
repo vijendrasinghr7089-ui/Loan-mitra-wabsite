@@ -110,6 +110,13 @@ button:hover{background:#0d3e78}
 <div class="card">
 <h2>Loan Offers</h2>
 <button onclick="loadOffers()">Refresh Offers</button>
+  <input
+  type="text"
+  id="offerSearch"
+  placeholder="Search lender or loan type..."
+  oninput="filterOffers()"
+  style="width:100%;padding:12px;margin:12px 0;border-radius:8px;"
+>
 <div id="offersList">Loading...</div>
 </div>
 
@@ -369,6 +376,16 @@ document.getElementById("approvedCount").textContent =
 </button>
     </div>
   `).join("");
+}
+  function filterOffers() {
+  const search = document.getElementById("offerSearch").value.toLowerCase().trim();
+
+  const cards = document.querySelectorAll("#offersList .offer");
+
+  cards.forEach(card => {
+    const text = card.textContent.toLowerCase();
+    card.style.display = text.includes(search) ? "" : "none";
+  });
 }
 async function toggleOffer(id, currentStatus) {
 
